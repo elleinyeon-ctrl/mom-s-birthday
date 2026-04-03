@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Mom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fff8fb;
+      --bg2:#ffeef6;
+      --ink:#5a4451;
+      --line:#efd4e1;
+      --shadow:0 18px 45px rgba(189,113,150,.16);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      overflow-x:hidden;
+      color:var(--ink);
+      font-family:"Noto Serif SC", serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,.95), transparent 25%),
+        linear-gradient(180deg,var(--bg1),var(--bg2));
+    }
+    .floating{
+      position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0;
+    }
+    .bubble{
+      position:absolute; bottom:-80px; opacity:.22; animation:floatUp linear infinite;
+    }
+    @keyframes floatUp{
+      from{transform:translateY(0) rotate(0deg)}
+      to{transform:translateY(-120vh) rotate(24deg)}
+    }
+    .page{
+      position:relative; z-index:1;
+      min-height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      padding:28px 18px 44px;
+    }
+    .shell{
+      width:min(1120px,100%);
+      background:rgba(255,255,255,.58);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,.9);
+      border-radius:34px;
+      box-shadow:0 22px 60px rgba(84,48,67,.18);
+      padding:28px;
+    }
+    .title-top{
+      text-align:center;
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(26px,4vw,38px);
+      letter-spacing:.08em;
+      margin-bottom:8px;
+    }
+    .title-main{
+      text-align:center;
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(44px,8vw,78px);
+      line-height:1;
+      font-weight:500;
+      margin:0 0 24px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:minmax(0,0.95fr) minmax(280px,0.75fr);
+      gap:22px;
+      align-items:start;
+    }
+    .card{
+      background:#fff;
+      border:1px solid #f1dbe6;
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .card h2{
+      margin:0 0 12px;
+      font-family:"Cormorant Garamond", serif;
+      font-size:34px;
+      font-weight:500;
+    }
+    .video-wrap{
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      width:100%;
+    }
+    video{
+      display:block;
+      width:auto;
+      max-width:100%;
+      max-height:72vh;
+      height:auto;
+      border-radius:18px;
+      background:#000;
+      box-shadow:0 10px 30px rgba(0,0,0,.12);
+    }
+    .note{
+      font-size:18px;
+      line-height:2;
+      white-space:pre-wrap;
+    }
+    .small-title{
+      font-family:"Cormorant Garamond", serif;
+      font-size:28px;
+      margin:0 0 8px;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr;}
+      .shell{padding:18px;}
+      video{max-height:60vh;}
+    }
+  </style>
+</head>
+<body>
+  <div class="floating" id="floating"></div>
+
+  <main class="page">
+    <section class="shell">
+      <div class="title-top">To Mom</div>
+      <h1 class="title-main">Happy Birthday</h1>
+
+      <div class="grid">
+        <div class="card">
+          <h2>给你的歌</h2>
+          <div class="video-wrap">
+            <video controls playsinline preload="metadata">
+              <source src="song.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>今天的小提醒</h2>
+          <div class="note">💐 花预计：18:30 - 19:00 送到
+
+🎂 蛋糕预计：18:10 - 18:30 送到
+
+记得收一下～</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const floating=document.getElementById('floating');
+    const icons=['💖','✨','🎀','🫧','💗','🐰'];
+    for(let i=0;i<22;i++){
+      const el=document.createElement('div');
+      el.className='bubble';
+      el.textContent=icons[Math.floor(Math.random()*icons.length)];
+      el.style.left=Math.random()*100+'vw';
+      el.style.animationDuration=(12+Math.random()*12)+'s';
+      el.style.animationDelay=(Math.random()*12)+'s';
+      el.style.fontSize=(18+Math.random()*18)+'px';
+      floating.appendChild(el);
+    }
+  </script>
+</body>
+</html>
